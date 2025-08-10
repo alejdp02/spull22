@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Phoenix — Pull List (Mobile + Auth)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <!-- Login View -->
+    <section id="view-login" class="view centered" hidden>
+      <div class="login-card">
+        <h1>Sign in</h1>
+        <p id="loginHint" class="muted"></p>
+        <form id="loginForm">
+          <label>Username
+            <input id="loginUser" type="text" autocomplete="username" required />
+          </label>
+          <label>Password
+            <input id="loginPass" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="primary full" type="submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section id="view-admin" class="view" hidden>
+      <header class="safe admin-header">
+        <div class="row">
+          <h1>Admin</h1>
+          <div class="spacer"></div>
+          <button id="gotoApp" class="ghost small">Go to App</button>
+          <button id="logoutA" class="secondary small">Log out</button>
+        </div>
+      </header>
+      <main class="safe admin-main">
+        <div class="admin-grid">
+          <section class="panel">
+            <h2>Users</h2>
+            <form id="addUserForm" class="inline">
+              <input id="newUserName" placeholder="username" required />
+              <input id="newUserPass" placeholder="password" required />
+              <select id="newUserRole">
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+              </select>
+              <button class="primary" type="submit">Add</button>
+            </form>
+            <div id="usersTable"></div>
+          </section>
+          <section class="panel">
+            <h2>Interactions</h2>
+            <div class="filters inline">
+              <select id="logUserFilter"></select>
+              <select id="logActionFilter">
+                <option value="all">All actions</option>
+                <option value="qty_change">Qty changed</option>
+                <option value="restock_toggle">Restock toggled</option>
+                <option value="send_summary">Send summary</option>
+                <option value="login">Login</option>
+                <option value="logout">Logout</option>
+              </select>
+              <button id="exportCSV" class="ghost">Export CSV</button>
+              <button id="clearLogs" class="danger">Clear Logs</button>
+            </div>
+            <div id="logsTable"></div>
+          </section>
+        </div>
+      </main>
+    </section>
+
+    <!-- App View (mobile pull list) -->
+    <section id="view-app" class="view" hidden>
+      <header class="safe">
+        <div class="row">
+          <h1>Pull List</h1>
+          <div class="spacer"></div>
+          <span id="who" class="muted"></span>
+          <button id="adminBtn" class="ghost small">Admin</button>
+          <button id="logout" class="secondary small">Log out</button>
+        </div>
+        <div class="row search-row">
+          <input id="search" type="search" placeholder="Search items…" autocomplete="off" />
+          <label class="toggle"><input id="onlyQty" type="checkbox"/> Only qty</label>
+        </div>
+        <div class="chips" id="chips"></div>
+      </header>
+
+      <main class="safe">
+        <div id="list" class="grid"></div>
+      </main>
+
+      <div class="actions safe">
+        <div class="bar">
+          <button id="send" class="primary">Send</button>
+          <button id="copy" class="ghost">Copy</button>
+          <button id="clear" class="secondary">Clear</button>
+          <div class="total" id="total">0</div>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet Modal -->
+      <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+        <div class="sheet">
+          <header class="safe"><h3 id="sumTitle">Summary</h3></header>
+          <div class="content" id="summary"></div>
+          <footer class="safe">
+            <button id="copyPull" class="ghost">Copy Pull</button>
+            <button id="copyRestock" class="ghost">Copy Restock</button>
+            <button id="print" class="ghost">Print</button>
+            <button id="close" class="primary">Close</button>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
